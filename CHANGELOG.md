@@ -7,6 +7,8 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+- Auf demo.messpilot.de kann der Administrator sein MessPilot-Konto über Clerk nach Bestätigung mit dem bisherigen Passwort verbinden. Der lokale Login bleibt verfügbar.
+
 - „Konto & Lizenz“ und die Firmeneinstellungen laden auch auf älteren Installationen, denen die Datenbankspalten für Kundennummernzähler oder MCP noch fehlen. Funktionen, die diese Spalten verwenden, benötigen weiterhin die Migrationen.
 
 ## [0.8.0-beta.5] – 2026-12-20
