@@ -7,6 +7,10 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.8.0-beta.7] – 2026-12-20
+
+- Der Master kann bestehende Clerk-Konten direkt einer Firma und Rolle zuordnen. Die Vorschau zeigt Änderungen an der Clerk-Firmenrolle. Offene Einladungen und bestehende Zugänge bleiben geschützt.
+
 ## [0.8.0-beta.6] – 2026-12-20
 
 - Firmen und Teams mit Clerk Organizations verwalten. Der lokale Systemadmin behält den Masterzugang. Firmenadmins laden Mitarbeiter der eigenen Firma ein und können ihre Zugänge ändern, sperren oder entfernen.
