@@ -1,96 +1,56 @@
-# Roadmap MessPilot
+# MessPilot-Roadmap
 
-Die Roadmap beschreibt den aktuellen Entwicklungsfokus von MessPilot. Sie ist unverbindlich und wird nach den Ergebnissen der manuellen Prüfungen aktualisiert.
+Stand 20. Dezember 2026 · [0.8.0-beta.5](docs/daily/2026-12-20.md) · Nächstes Ziel 0.8
 
-**Stand:** 22. Juli 2026  
-**Version:** 0.7.9  
-**Phase:** Beta / Stabilisierung
+Wir testen in einer lokalen MessPilot-App unter [localhost:3100](http://localhost:3100/login). Erst nach der lokalen Abnahme folgt der Betrieb auf dem VPS. Die Website ist ein eigenständiges Projekt. Die Versionsziele enthalten keine Terminzusagen.
 
-## Aktueller Fokus
+## 0.8 · Firmenkonto, Mitarbeiter und Lizenzen
 
-### IBN-Protokolle abschliessen
+**Eine Lizenz pro Firma** umfasst mehrere Mitarbeiter und optionale Module. Ein MessPilot-Konto verbindet den verantwortlichen Administrator über Clerk mit der Firma. Mitarbeiter behalten eigene lokale Zugänge. Die Lizenz einer Firma und die Rechte einer Person werden getrennt verwaltet.
 
-- Gefuehrten Ablauf fuer SiBe-, BMA- und RWA-Inbetriebnahmen manuell abnehmen
-- Status und Fortschritt bei Entwurf, Unterbrechung und Abschluss vereinheitlichen
-- Wiederholungspruefungen mit Vorwerten pruefen
-- PDF-Vorschau und PDF-Export fachlich und optisch an die bestehenden Protokolle angleichen
-- Anlagenbezogene Pflicht- und optionale Messwerte sauber pruefen
+- [x] Lokalen Bestand sichern, Wiederherstellung prüfen und App mit bestehender Datenbank aktualisieren.
+- [x] Clerk Development mit bestätigter Kontoverknüpfung, lokalem Login und Trennung der Konten integrieren.
+- [x] Lizenzstatus, Restlaufzeit und kostenlose Verlängerungssimulation von echten Freischaltungen trennen.
+- [x] Firmenlizenz als Modell festlegen.
+- [x] Team und Prüferzuordnungen anzeigen und optionale Module in der Firmensimulation auswählen.
+- [x] Zwei Kunden, Rollenwechsel, PDF-Zugriff, Mängel, Sperre und Wiederfreigabe mit parallelen Sitzungen in Chrome und PostgreSQL prüfen.
+- [x] Wechsel des Firmenkontos mit simulierten Clerk-Identitäten und echter Testdatenbank prüfen.
+- [x] Wechsel mit zwei echten Clerk-Entwicklungskonten in der isolierten Testdatenbank prüfen. Parallele Verknüpfung abweisen und alte Sitzung beim Trennen beenden.
+- [x] Rollenwechsel und Sperre in offenen Fenstern sowie Kundentrennung für Gebäude, Räume, Anlagen, Verteiler, Stromkreise, Prüfungen und Dokumente prüfen.
+- [x] Sieben Tage Offline-Frist ab erfolgreicher Prüfung, höchstens bis zum bezahlten Ablauf. Frist, Ausfall, erneute Prüfung und Widerruf mit Testantworten prüfen.
+- [x] [Schnittstelle entwerfen](docs/LICENSE_API_DRAFT.md) und Modulrechte für Vorlagen, Preislisten und PDF-Optionen im Backend prüfen.
+- [x] Basis und Pro mit allen fünf Modulen sowie freien Testpreisen pro Firma und 30 Tagen in der Vorschau anbieten.
+- [x] Statistik serverseitig schützen und automatische Prüfung, Modulrechte, Widerruf und PDF-Export mit einem lokalen Lizenzdienst testen.
+- [x] [Installationsumzug](docs/INSTALLATIONSUMZUG.md) mit verschlüsseltem Paket, Freigabe am alten Rechner, leeren Zieltabellen, neuer Kennung und Wiederaktivierung per Testdienst lokal geprüft.
+- [x] Notfallsicherung ohne Lizenzfreigabe und Wiederherstellung mit gesperrter Quelle lokal geprüft. Lizenzwechsel mit Testdienst einschließlich Verbindungsabbruch und Widerruf geprüft.
+- [ ] Vor Produktivbetrieb den externen Vertrag, Schlüsselwechsel und Wiederherstellung bei verlorener Installation abnehmen sowie verbindliche Preise, Laufzeiten und Grenzen entscheiden. [Offene Punkte](docs/TODO.md)
 
-### Gesamtanwendung stabilisieren
+**Ziel der Abnahme** Ein Administrator verwaltet das Team seiner Firma. Prüfer arbeiten mit ihren eigenen Zugängen. Kunden sehen ausschließlich ihre freigegebenen Daten. Jede Lizenzentscheidung lässt sich auch bei Verbindungsproblemen nachvollziehen.
 
-- Rollen, Rechte und Sichtbarkeit der Aktionen abschliessend pruefen
-- Protokoll-, Anlagen-, Benutzer-, Pruefer- und Geraete-CRUD pruefen
-- SQL-Persistenz lokal und auf dem Server bestaetigen
-- Dialoge, Navigation, Login/Logout und Sessionwechsel manuell pruefen
-- Audit-Logs fuer relevante Aenderungen nachvollziehbar kontrollieren
+## 0.9 · Fachliche Fertigstellung
 
-### Betrieb vorbereiten
+- [ ] Den gesamten Weg vom Hutschieneneditor bis zur Messung abnehmen. LS auf einen anderen FI ziehen, Zuordnung und Nummerierung prüfen, speichern, neu laden und Stromkreise in eine Prüfung übernehmen.
+- [ ] VDE-Prüfabläufe, Bewertungsregeln, Prüfspannungen und Ausnahmen fachlich prüfen. Keine automatische Normfreigabe aus der Verteilerdarstellung ableiten.
+- [ ] Geführte Inbetriebnahmen für Sicherheitsbeleuchtung, Brandmeldeanlagen und Rauch- und Wärmeabzugsanlagen fertigstellen. Entwurf, Fortsetzen und Abschluss prüfen.
+- [ ] Folgeprüfungen mit Vorwerten, Mängeln und Nachprüfungen verbinden. Frühere Protokollstände erhalten.
+- [ ] PDF-Köpfe, Tabellen, Seitenumbrüche, Logos, Unterschriften und Status vereinheitlichen und an realistischen Beispielen abnehmen.
+- [ ] BSV-Vorlagen anhand belastbarer Produktdaten ergänzen. Den bisherigen Datenbestand beim Ausbau des Editors erhalten.
 
-- PostgreSQL-Backup und Restore dokumentieren
-- Docker-/Coolify-Updateablauf dokumentieren
-- Dauerhafte Speicherung von PDFs, Logos und Unterschriften absichern
-- Website-Admin und Besucherstatistiken nach Redeploy bestaetigen
+## 1.0 · Produktivbetrieb
 
-## Naechster Fachausbau
+- [ ] Clerk für den Produktivbetrieb einrichten, Rollen und Zugriffstrennung abschließend prüfen.
+- [ ] Echte Firmenlizenzen aktivieren, verlängern und widerrufen. Neue Rechte erst nach bestätigter Prüfung übernehmen.
+- [ ] Die geprüfte Version auf dem VPS mit Docker oder Coolify bereitstellen. HTTPS, Sitzungsschutz und dauerhafte Dateiablage prüfen.
+- [ ] Automatische Sicherungen, Aufbewahrung, Wiederherstellung und Rückkehr zur vorherigen Version testen. PostgreSQL, PDFs, Logos und Signaturen einbeziehen.
+- [ ] Updateablauf, Bedienungsanleitungen und vollständige Praxisabnahme abschließen.
 
-### Anlagenpruefungen
+## Nach 1.0
 
-- SiBe-Jahres- und Wartungspruefung als eigener gefuehrter Ablauf
-- BMA-Pruefablauf fachlich erweitern
-- RWA-Wartungspruefung mit Funktions- und Messwerten ausbauen
-- Maengel, Nachpruefungen und Pruefserien verknuepfen
-- Anlagen-Snapshots in Folgepruefungen unveraendert erhalten
-
-### Protokoll- und PDF-Ausbau
-
-- Einheitliche Seitenkoepfe fuer alle Protokollarten
-- Fachliche deutsche Bezeichnungen in allen Exporten
-- Einheitliche Firmenlogo-, Unterschriften- und Statusdarstellung
-- PDF-Seitenumbrueche und Tabellenbreiten weiter manuell abnehmen
-
-## Vorbereitet, aber bewusst lokal / Beta
-
-### Verteiler v2 und BSV
-
-- Node- und Flow-Editor weiter als lokale Beta entwickeln
-- BSV-Produktdatenbank mit belastbaren Vorlagen vervollstaendigen
-- Baumansicht, Stromkreisstruktur und technische Details verbessern
-- Flow-v2-Speichern, Verwerfen, Zuruecksetzen und Reload pruefen
-- `layout.rows` und den alten Verteilereditor unveraendert erhalten
-- Keine automatische Stromkreisuebernahme ohne belastbares Mapping
-- Keine Schutzberechnung oder normative Freigabe aus dem Flow ableiten
-- Verteiler v2 und BSV vorerst nicht als produktives Online-Modul freischalten
-
-## Technische Grundlagen
-
-- PostgreSQL bleibt der fuehrende Datenpfad
-- Docker und Coolify bleiben die vorgesehenen Betriebswege
-- Rollen und Feature-Gates werden serverseitig abgesichert
-- SQL-Smoke-Checks bleiben Bestandteil der Deployment-Pruefung
-- Refactoring erfolgt nur bei klarer fachlicher Verantwortung oder nachgewiesenem Fehler
-- `styles.css` bleibt bis zu einem eigenen visuellen Testblock unangetastet
-
-## Spaeter
-
-- Serverseitige Lizenzpruefung und Premiumfunktionen
-- Backup-/Restore-Automatisierung
-- API-Dokumentation und stabiler Import/Export
-- Mobile und Tablet-Optimierung ueber die bestehende Responsive-Basis hinaus
-- PWA- oder Offline-Unterstuetzung
-- QR-/Barcode-Erfassung
+- QR- und Barcode-Erfassung, Messgeräteanbindung, Import und Export
+- Wartungsplanung, Prüffristen und erweiterte Statistik
+- Tablet-Bedienung und Offline-Arbeit ohne erreichbaren MessPilot-Server
 - Externe Integrationen und Webhooks
-- Erweiterte Statistik- und Wartungsplanung
 
-## Nicht Bestandteil der aktuellen Beta-Abnahme
+## Arbeitsstand
 
-- Automatisches Update oder Deployment aus der App heraus
-- Produktive Lizenzserver- oder GM-Core-Anbindung
-- Automatische Normkonformitaets- oder Freigabeaussagen
-- Vollstaendige BSV-Katalogabdeckung ohne belastbare Quelldaten
-- Oeffentliche Online-Freischaltung des Verteiler-v2-Editors
-
-## Naechster Meilenstein
-
-Die naechste Roadmap-Aktualisierung erfolgt nach der manuellen Pruefrunde. Erst danach werden abgeschlossene Punkte aus der Stabilisierung entfernt und neue Fachmodule priorisiert.
-
-**Community-Repo:** https://github.com/loserat/MessPilot-public
+[Priorisierte Aufgaben](docs/TODO.md) · [Lizenzmodell](docs/LICENSING.md) · [Lokale Anmeldung](docs/CLERK_DEVELOPMENT.md) · [Freigabeprüfung](docs/RELEASE_READINESS.md) · [Community-Repository](https://github.com/loserat/MessPilot-public)

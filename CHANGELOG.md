@@ -7,6 +7,41 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.8.0-beta.5] – 2026-12-20
+
+- Verschlüsselte Notfallsicherung mit automatischer Pause der laufenden App und Neustart. Die Lizenz bleibt auf dem bisherigen Rechner aktiv.
+- [Wiederherstellung bei Geräteverlust](docs/INSTALLATIONSUMZUG.md) mit neuer Installationskennung, Freigabecode und Fortsetzung nach einem Verbindungsabbruch. Die lokale Beta bietet eine Simulation. Der externe Lizenzdienst steht noch aus.
+
+## [0.8.0-beta.4] – 2026-12-20
+
+- [Installationsumzug](docs/INSTALLATIONSUMZUG.md) mit Vorprüfung unter **Konto & Lizenz**, verschlüsseltem Paket und Schutz vor dem Überschreiben bestehender Daten.
+- Ausdrückliche Lizenzfreigabe am alten Rechner und neue Installationskennung am Ziel. Benutzer und Clerk-Verknüpfungen bleiben erhalten. Sitzungen und MCP-Zugriffstoken werden ausgeschlossen.
+- Lokale Abnahme mit zwei isolierten Datenbanken und gesondertem Test der Mac-Bedienung. [Prüfbericht](docs/daily/2026-12-20.md)
+
+## [0.8.0-beta.3] – 2026-12-20
+
+- Unter **Konto & Lizenz** lassen sich Basis und Pro mit frei eingebbaren Testpreisen vergleichen. Die Simulation löst keine Zahlung aus.
+- Offene Fenster prüfen Rollen und Kundenzuordnung erneut. Die Statistik benötigt eine aktuelle Freigabe vom Server.
+- Automatische Lizenzprüfung für einen konfigurierten Dienst ergänzt und mit lokaler Gegenstelle geprüft. Der frühere GM-Core-Standard entfällt. [Hinweise zu Altaktivierungen](docs/LICENSE_API_DRAFT.md)
+- [Prüfbericht zum Wechsel des Firmenkontos](docs/daily/2026-12-20.md)
+
+## [0.8.0-beta.2] – 2026-12-20
+
+- Sieben Tage Offline-Frist samt Ablauf, Widerruf und erneuter Prüfung als interaktive Simulation ergänzt.
+- Vorlagen, Preisdaten und PDF-Optionen an die wirksamen Modulrechte gekoppelt. Die lokale Beta behält ihre Testfunktionen.
+- Bei Sperre oder Passwortwechsel enden bestehende Sitzungen. Kundenzugänge erhalten keine Prüfer- oder Gerätelisten.
+- Kundenbindung bei Änderungen an Prüfungen und Mängeln geprüft. Automatisierte Abnahme mit getrennten Browserprofilen ergänzt.
+
+## [0.8.0-beta.1] – 2026-12-20
+
+- Firmenübersicht mit aktiven Teamkonten und Prüferzahl ergänzt.
+- Suche und Filter für Mitarbeiter, Kunden, fehlende Zuordnungen und deaktivierte Konten eingeführt.
+- Beim Anlegen ist die Prüferrolle vorausgewählt. Die Zuordnungsfelder folgen der gewählten Rolle.
+- Optionale Module und Verlängerung je Firma in der lokalen Simulation zusammengefasst. Keine Zahlung oder Freischaltung.
+- [Prüfstand und Grenzen](docs/daily/2026-12-20.md)
+
+## Vorheriger Entwicklungsstand
+
 Stand der Zusammenführung: 2026-09-08. App-Version bleibt `0.7.9`, Reifegrad Beta.
 Die Änderungen sind keine Produktionsfreigabe. Bestehende Installationen benötigen
 vor Übernahme des neuen Backends die vorbereitete Kundennummernmigration samt

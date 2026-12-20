@@ -2,11 +2,13 @@
 
 MessPilot is licensed under the MIT License. See [LICENSE](LICENSE).
 
-This project currently uses Node.js packages from the npm ecosystem. The direct runtime dependency is:
+This project currently uses Node.js packages from the npm ecosystem. Direct runtime dependencies include the following packages.
 
 | Package | License | Purpose |
 | --- | --- | --- |
 | `express` | MIT | HTTP server and routing |
+| `@clerk/backend` | MIT | Session verification in the optional Clerk development environment |
+| `@clerk/localizations` | MIT | German translations for Clerk components |
 
 The transitive dependencies recorded in `package-lock.json` are currently licensed under MIT, ISC, or BSD-3-Clause terms.
 

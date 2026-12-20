@@ -1,5 +1,7 @@
 # Installation und Betrieb
 
+Für den geplanten Rechnerwechsel ab Beta 4 gilt die Anleitung zum [Installationsumzug](INSTALLATIONSUMZUG.md).
+
 Stand: 2026-09-08 · MessPilot 0.7.9 Beta. Diese Anleitung ist mit den Dateien im
 App-Repository abgeglichen. Die beschriebenen Installations-/Restoreabläufe wurden
 in diesem Dokumentationsschritt nicht ausgeführt. Keine Produktionsfreigabe.
@@ -24,10 +26,12 @@ App Port 3100; `MESSPILOT_PORT` steuert die Host-Freigabe. Die Konfiguration aus
 | `SESSION_COOKIE_NAME`, `COOKIE_SECURE` | Sessioncookie; Secure-Konfiguration passend zum HTTPS-Betrieb prüfen |
 | `MESSPILOT_PDF_STORAGE_PATH` | Lokales PDF-Verzeichnis, standardmäßig `storage/pdfs` |
 | `MESSPILOT_LICENSE_ENCRYPTION_KEY` | Geheimnis der vorhandenen Lizenzimplementierung; stabil und getrennt vom Code verwahren |
-| `GM_CORE_LICENSE_BASE_URL` | Noch vorhandene Altanbindung; kein Vertrag des zukünftigen Website-Lizenzservers |
+| `MESSPILOT_LICENSE_API_URL` | HTTPS-Basisadresse des optionalen Lizenzdienstes |
+| `MESSPILOT_LICENSE_PUBLIC_KEY` | Öffentlicher Prüfschlüssel des Dienstes |
+| `MESSPILOT_LICENSE_COMPANY_ID` | Zentrale Firmenkennung |
 
-Die Lizenzplattform wird extern neu geplant und ist noch nicht umgestellt.
-`MESSPILOT_LICENSE_ALLOW_UNSIGNED_DEV` ist keine Betriebsfreigabe.
+Die [Lizenzschnittstelle](LICENSE_API_DRAFT.md) ist lokal geprüft. Eine externe Anbindung steht aus. Die vier Lizenzwerte für die lokale Beta leer lassen. Altaktivierungen vor einem Dienstwechsel prüfen und erneut aktivieren.
+
 `MESSPILOT_STORAGE_MODE` und `MESSPILOT_SQL_BOOTSTRAP_JSON` schalten den aktuellen
 Code nicht auf JSON um: Der Speicherpfad ist fest PostgreSQL.
 
@@ -56,8 +60,8 @@ docker compose build messpilot
 docker compose run --rm --no-deps messpilot npm run db:migrate:deploy
 ```
 
-Die Migration legt bei leerer Datenbank die Baseline und anschließend die
-Kundennummernerweiterung an. Der App-Start selbst führt keine Migration aus.
+Die Migration legt bei leerer Datenbank die Baseline sowie Kundennummern- und
+MCP-Erweiterung an. Der App-Start selbst führt keine Migration aus.
 
 Für das erste Systemkonto `MESSPILOT_SETUP_ADMIN_EMAIL`, `MESSPILOT_SETUP_ADMIN_NAME`
 und `MESSPILOT_SETUP_ADMIN_PASSWORD` vorübergehend sicher in der Host-Prozessumgebung
@@ -96,7 +100,8 @@ bedarf einer ausdrücklichen Freigabe. Folgender Ablauf ist vorbereitet:
    `npx prisma migrate resolve --applied 0_baseline` die vorhandene Baseline markieren.
    Dies ist ein Schreibschritt. Für eine bereits korrekt migrierte Installation
    stattdessen deren Migrationsstatus prüfen; nicht erneut eine Baseline erzwingen.
-5. `npm run db:migrate:deploy` aus dem neuen Stand ausführen. Danach
+5. `npm run db:migrate:deploy` aus dem neuen Stand ausführen. Das wendet auch die
+   additive MCP-Migration an (`mcpEnabled`, erlaubte Origins und `McpAccessToken`). Danach
    `npm run db:preflight` und `npx prisma migrate status` prüfen.
 6. Ausschließlich den zum Schema passenden App-Build starten. Anmeldung, SQL-Zugriff,
    vorhandene Kunden/Protokolle und Dateizugriff prüfen. Schreibbetrieb erst nach
@@ -110,6 +115,8 @@ blind den alten Writer starten. Restore muss Datenbank, Dateien, Nummernverlauf 
 passenden Build gemeinsam berücksichtigen.
 
 ## Persistenz und Wiederherstellung
+
+Für einen Ersatzrechner bei Geräteverlust kann zusätzlich eine [verschlüsselte Notfallsicherung](INSTALLATIONSUMZUG.md) mit Option **4** erstellt werden. Diese Kopie außerhalb des Rechners und das Passwort separat aufbewahren. Konfiguration und Geheimnisse müssen weiterhin separat gesichert werden.
 
 | Bestandteil | Konfigurierter Speicher |
 | --- | --- |
