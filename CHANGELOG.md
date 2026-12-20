@@ -7,6 +7,22 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.8.0] – 2026-12-20
+
+### Neu
+
+- Der Master verwaltet Firmen, bestehende Clerk-Konten und Firmenlizenzen. Firmenadmins betreuen ihr Team. Prüfer arbeiten mit ihrem zugeordneten Profil.
+- Beim Umzug werden alle Firmen gemeinsam übernommen. Jede Firma erhält auf dem Ziel eine eigene Installationskennung. Der geplante Export prüft alle Lizenzbindungen.
+
+### Geändert
+
+- MessPilot zeigt reguläre Versionsnummern ohne Vorabzusatz. Die Tarifvorschau und der lokale Lizenztest bleiben als solche erkennbar.
+- Die automatische Lizenzprüfung läuft je Firma. Für den produktiven Lizenzdienst steht die Abnahme noch aus.
+
+### Behoben
+
+- Unbekannte Verteiler werden beim Speichern von Stromkreisen und Prüfungen abgewiesen. Parallele PDF-Erstellungen verwenden getrennte Daten.
+
 ## [0.8.0-beta.8] – 2026-12-20
 
 - Prüfer können Kunden und Verteiler einsehen und Prüfungen bearbeiten. Die Oberfläche blendet gesperrte Verwaltungsaktionen aus und zeigt die Rolle als „Prüfer“ an.

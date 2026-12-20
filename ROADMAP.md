@@ -1,13 +1,17 @@
 # MessPilot-Roadmap
 
-Stand 20. Dezember 2026 · [0.8.0-beta.5](docs/daily/2026-12-20.md) · Nächstes Ziel 0.8
+Stand 20. Dezember 2026 · **0.8.0** · Nächstes Ziel **0.9.0**
 
-Wir testen in einer lokalen MessPilot-App unter [localhost:3100](http://localhost:3100/login). Erst nach der lokalen Abnahme folgt der Betrieb auf dem VPS. Die Website ist ein eigenständiges Projekt. Die Versionsziele enthalten keine Terminzusagen.
+Die lokale App und die Online-Demo sind Testinstallationen mit demselben Programmstand und getrennten Daten. Ab 0.8.0 verwenden wir Versionsnummern ohne Vorabzusatz. Die Website ist ein eigenständiges Projekt. Die Versionsziele enthalten keine Terminzusagen.
 
 ## 0.8 · Firmenkonto, Mitarbeiter und Lizenzen
 
-**Eine Lizenz pro Firma** umfasst mehrere Mitarbeiter und optionale Module. Ein MessPilot-Konto verbindet den verantwortlichen Administrator über Clerk mit der Firma. Mitarbeiter behalten eigene lokale Zugänge. Die Lizenz einer Firma und die Rechte einer Person werden getrennt verwaltet.
+**Der Umfang für die App ist abgeschlossen.** Der lokale Master verwaltet Firmen und ordnet bestehende Clerk-Konten zu. Firmenadmins verwalten das eigene Team. Die Firmenlizenz bestimmt die verfügbaren Module, die persönliche Rolle die erlaubten Aktionen.
 
+- [x] Clerk-Organisationen, Einladungen und direkte Zuordnung vorhandener Konten mit Rolle und Prüferprofil integrieren. Den unabhängigen lokalen Masterzugang erhalten.
+- [x] Prüferansicht an die Bearbeitungsrechte anpassen und den Speicherweg eines Prüfentwurfs auf der Demo erproben.
+- [x] Zwei Firmen in parallelen Sitzungen testen. Abfragen, Fremdzuordnungen und PDF-Zugriffe prüfen.
+- [x] Lizenzen und automatische Prüfung pro Firma mit einem Testdienst trennen. Alle Firmen zusammen umziehen und für jede eine neue Installationskennung vergeben.
 - [x] Lokalen Bestand sichern, Wiederherstellung prüfen und App mit bestehender Datenbank aktualisieren.
 - [x] Clerk Development mit bestätigter Kontoverknüpfung, lokalem Login und Trennung der Konten integrieren.
 - [x] Lizenzstatus, Restlaufzeit und kostenlose Verlängerungssimulation von echten Freischaltungen trennen.
@@ -23,9 +27,8 @@ Wir testen in einer lokalen MessPilot-App unter [localhost:3100](http://localhos
 - [x] Statistik serverseitig schützen und automatische Prüfung, Modulrechte, Widerruf und PDF-Export mit einem lokalen Lizenzdienst testen.
 - [x] [Installationsumzug](docs/INSTALLATIONSUMZUG.md) mit verschlüsseltem Paket, Freigabe am alten Rechner, leeren Zieltabellen, neuer Kennung und Wiederaktivierung per Testdienst lokal geprüft.
 - [x] Notfallsicherung ohne Lizenzfreigabe und Wiederherstellung mit gesperrter Quelle lokal geprüft. Lizenzwechsel mit Testdienst einschließlich Verbindungsabbruch und Widerruf geprüft.
-- [ ] Vor Produktivbetrieb den externen Vertrag, Schlüsselwechsel und Wiederherstellung bei verlorener Installation abnehmen sowie verbindliche Preise, Laufzeiten und Grenzen entscheiden. [Offene Punkte](docs/TODO.md)
 
-**Ziel der Abnahme** Ein Administrator verwaltet das Team seiner Firma. Prüfer arbeiten mit ihren eigenen Zugängen. Kunden sehen ausschließlich ihre freigegebenen Daten. Jede Lizenzentscheidung lässt sich auch bei Verbindungsproblemen nachvollziehen.
+Die Freigabe für echte Kundendaten und Abrechnung ist Teil von 1.0.
 
 ## 0.9 · Fachliche Fertigstellung
 
@@ -38,7 +41,8 @@ Wir testen in einer lokalen MessPilot-App unter [localhost:3100](http://localhos
 
 ## 1.0 · Produktivbetrieb
 
-- [ ] Clerk für den Produktivbetrieb einrichten, Rollen und Zugriffstrennung abschließend prüfen.
+- [ ] Rollen und Zugriffstrennung einschließlich aller Exportwege vor dem Kundenbetrieb unabhängig abnehmen. Clerk-Konfiguration für den Kundenbetrieb prüfen.
+- [ ] Vertrag mit dem externen Lizenzdienst, Schlüsselwechsel, Inhaberprüfung nach Geräteverlust, Preise, Laufzeiten und Aktivierungsgrenzen festlegen und abnehmen.
 - [ ] Echte Firmenlizenzen aktivieren, verlängern und widerrufen. Neue Rechte erst nach bestätigter Prüfung übernehmen.
 - [ ] Die geprüfte Version auf dem VPS mit Docker oder Coolify bereitstellen. HTTPS, Sitzungsschutz und dauerhafte Dateiablage prüfen.
 - [ ] Automatische Sicherungen, Aufbewahrung, Wiederherstellung und Rückkehr zur vorherigen Version testen. PostgreSQL, PDFs, Logos und Signaturen einbeziehen.
