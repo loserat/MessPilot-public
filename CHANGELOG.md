@@ -7,6 +7,11 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.8.0-beta.6] – 2026-12-20
+
+- Firmen und Teams mit Clerk Organizations verwalten. Der lokale Systemadmin behält den Masterzugang. Firmenadmins laden Mitarbeiter der eigenen Firma ein und können ihre Zugänge ändern, sperren oder entfernen.
+- Firmenbezogene Datenbankabfragen, Zuordnungen und Kundennummern. Neue Zugänge mit bestätigter Einladung und ohne lokales Mitarbeiterpasswort.
+
 - Auf demo.messpilot.de kann der Administrator sein MessPilot-Konto über Clerk nach Bestätigung mit dem bisherigen Passwort verbinden. Der lokale Login bleibt verfügbar.
 
 - „Konto & Lizenz“ und die Firmeneinstellungen laden auch auf älteren Installationen, denen die Datenbankspalten für Kundennummernzähler oder MCP noch fehlen. Funktionen, die diese Spalten verwenden, benötigen weiterhin die Migrationen.
