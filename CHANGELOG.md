@@ -7,6 +7,10 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.8.0-beta.8] – 2026-12-20
+
+- Prüfer können Kunden und Verteiler einsehen und Prüfungen bearbeiten. Die Oberfläche blendet gesperrte Verwaltungsaktionen aus und zeigt die Rolle als „Prüfer“ an.
+
 ## [0.8.0-beta.7] – 2026-12-20
 
 - Der Master kann bestehende Clerk-Konten direkt einer Firma und Rolle zuordnen. Die Vorschau zeigt Änderungen an der Clerk-Firmenrolle. Offene Einladungen und bestehende Zugänge bleiben geschützt.
